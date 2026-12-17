@@ -1422,6 +1422,14 @@ BOOL patch_xgpro()
 		device_vid = TL866II_VID;
 		device_pid = TL866II_PID;
 		memcpy(&m_guid, &XGPRO_GUID1, sizeof(GUID));
+ 	} else if ((version = memmem_r(base_address,
+				ntheader->OptionalHeader.SizeOfImage, "Xgpro T48 v",
+				11))) {
+		// Xgpro >= 13.2x for T48 (executable renamed to Xgpro_T48.exe):
+		// same VID/PID and interface GUID as the TL866II+/T48/T56 build.
+		device_vid = TL866II_VID;
+		device_pid = TL866II_PID;
+		memcpy(&m_guid, &XGPRO_GUID1, sizeof(GUID));
 	} else if ((version = memmem_r(base_address,
 				       ntheader->OptionalHeader.SizeOfImage,
 				       "Xgpro T76 v", 11))) {
